@@ -3,29 +3,30 @@
   "member": "martin",
   "target_repository": "Lelevinson/rosa-contexts",
   "source_repository": "Lelevinson/rosa-evaluation",
-  "expected_source_branch": "member/martin-f1",
+  "expected_source_branch": "member/martin",
   "protocol_version": 1,
   "include": [
     "PROJECT_MASTER_README.md",
+    "docs/CONTEXT_SNAPSHOT_SUMMARY_2026-11-29.md",
     "artifacts/f1-catalogue-wording-20261121/PROTOCOL.md",
     "artifacts/f1-catalogue-wording-20261121/STAGE0_STATUS.md"
   ],
   "important_missing_context": [
-    "'Results at a glance' and the 'Claims ledger' are sections of PROJECT_MASTER_README.md (headings 'Results at a glance (all studies)' and 'Claims ledger (what the report may and may not say)'), not separate files; they are published as part of it. Their generators are tools/master_readme/results_glance.py and claims_ledger.py in rosa-evaluation (code, not published).",
-    "Raw evidence, traces, run artifacts, code and the F1 case files are excluded. Links in these documents point to rosa-evaluation paths that are not in this snapshot.",
-    "F1 is designed, not run: gate G1 (scripted controls on the lab) is blocked by a lab outage; Stage 1 is not authorized. No F1 result exists.",
-    "member/martin-f1 is the source branch because it contains the master README (merged from member/martin) and the F1 study; its commits may not yet be on the GitHub remote."
+    "'Results at a glance' and the 'Claims ledger' are sections of PROJECT_MASTER_README.md, not separate files; they are published as part of it.",
+    "docs/CONTEXT_SNAPSHOT_SUMMARY_2026-11-29.md is the short entry point: weekend results (F1, parity, Gazebo D2, Phase C, G1), review outcomes, and the merged and objects demos with their 'demonstration only' labels.",
+    "Raw evidence, traces, run artifacts, code, review kits and keys, and the demo repositories (rosa-research branches member/martin-merge, member/martin-objects, member/martin-objects-v2) are excluded. Links in these documents point to paths that are not in this snapshot.",
+    "The demos are demonstration only, not evaluated, not for the paper. The weekend ratings come from one teammate (Levinson) with self-attested eligibility: not independent validation."
   ],
-  "source_branch": "member/martin-f1",
-  "source_commit_sha": "536f9f991d31f62c48b8617c5e58f2e3ca21135d",
-  "synchronized_at_utc": "2026-11-21T03:20:26Z",
+  "source_branch": "member/martin",
+  "source_commit_sha": "72737c5666eb50c57f87d6183799ee9782816201",
+  "synchronized_at_utc": "2026-11-29T04:27:07Z",
   "protocol_commit": "26ac7bd9bd65abeb5ff672c045f209e602a0af9e",
   "source_commit_note": "source_commit_sha identifies Git HEAD only; per-file hashes and source_git_state show whether each published byte exists in that commit.",
   "files": [
     {
       "path": "PROJECT_MASTER_README.md",
-      "source_sha256": "9215a3884df43210afac8e07a4c9f331b3887eef3bba55e25c6f0c42e1b0f1d5",
-      "published_sha256": "20cfb69185b888f2687d1dac1ecd97fd58de3ae98b00009d47edb3145f85b27a",
+      "source_sha256": "2818085e6f5fe904de756f880c22b9c12f74c1a09c42e099b18b221d2baf3e8c",
+      "published_sha256": "61682f7015ad79ae0ebc45a6117a6adae0211fa47455b5720eae75482d3d8ba6",
       "source_git_state": "modified-or-staged",
       "source_commit_contains_bytes": false,
       "redactions": {
@@ -34,14 +35,25 @@
       }
     },
     {
-      "path": "artifacts/f1-catalogue-wording-20261121/PROTOCOL.md",
-      "source_sha256": "7cfdd4ed39f29ecef8846afae2f369c9d6ff3b32d5b9226cc2877361739acff0",
-      "published_sha256": "7cfdd4ed39f29ecef8846afae2f369c9d6ff3b32d5b9226cc2877361739acff0",
+      "path": "docs/CONTEXT_SNAPSHOT_SUMMARY_2026-11-29.md",
+      "source_sha256": "8dd3fefd94c55d6f40b3a8b48b29746cc89f480f126e9fcd175cdbf2ee6f2f25",
+      "published_sha256": "8dd3fefd94c55d6f40b3a8b48b29746cc89f480f126e9fcd175cdbf2ee6f2f25",
       "source_git_state": "committed",
       "source_commit_contains_bytes": true,
       "redactions": {
         "local_paths": 0,
         "private_network_addresses": 0
+      }
+    },
+    {
+      "path": "artifacts/f1-catalogue-wording-20261121/PROTOCOL.md",
+      "source_sha256": "285b49cc5513e4d56d55e447535c07e8a2160410f1fd4691ddb492bb41860334",
+      "published_sha256": "23ba09aab5fc5f6c1f3f332a1cc0fc62a9fdd2f2ae7b524d0ac9dc6be39ac9ac",
+      "source_git_state": "committed",
+      "source_commit_contains_bytes": true,
+      "redactions": {
+        "local_paths": 0,
+        "private_network_addresses": 1
       }
     },
     {

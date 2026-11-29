@@ -1,6 +1,69 @@
 # Improved ROSA — living progress report and master project record
 
-Updated: **2026-11-21**. Maintained project context, decision history and evidence map.
+Updated: **2026-11-29**. Maintained project context, decision history and evidence map.
+
+**Demo work 2026-11-26 to 2026-11-29 (demonstration only, not evaluated, not for the paper).** All of this is in `rosa-research`, not in this evaluation repo, and none of it is a study result.
+- **Merged-method arm demo (Levinson M + Martin bounded macro, Sol, laptop):** frozen on `rosa-research` branch `member/martin-merge` (`research/demo_merged_20261122/`). On 2026-11-28 session A added arm (b) "M + primitives" (4 primitive tools instead of the macro; 20 fake-model tests, laptop dry check; commit `d99d6ac`).
+- **Lab demo test cancelled by owner (2026-11-28).** The lab container had no UR5e simulation; a new container with the ROS packages on the data disk worked (UR5e world launches headless, 65 scripted tests pass, all three local models fit fully on the GPU at 65536 context), but the owner stopped the test after 7 of 18 qwen runs. Nothing is a finding; everything of ours on the lab is stopped; Levinson's processes were never touched. Notes: `member/martin-merge`, `LAB_DEMO_CANCELLED_2026-11-28.md`.
+- **Interactive and objects demo (Sol, laptop), branch `member/martin-objects`, folder `research/demo_objects_20261129/`, report `OBJECTS_DEMO_REPORT_2026-11-29.md`.** Interactive terminal script rehearsed 9/9. UR5e plus a simple simulated two-finger gripper, table, red block and tray in Gazebo, MoveIt 2 planning, object poses read from the simulator (ground truth), grasp assist (the simulator attaches the block when the gripper closes). Scripted pick-and-place without a model 9/9 (3 block positions x 3). Live with Sol, 3 takes each: where is the red block 3/3, pick up 3/3, put on the tray 3/3, already on the tray 3/3 (reported, no movement), out-of-scope refused 3/3 (after a prompt fix: v1 had the already-on-the-tray case at 0/3). The frozen demo is unchanged and its 65 scripted tests pass. Limits: one block, one tray, ground-truth poses, laptop physics, Sol only, hand-picked prompts; the 15/15 comes after one prompt iteration, so it is a rehearsal, not a test. Labels everywhere: "object poses read from the simulator (ground truth); simulated gripper with grasp assist; demonstration only".
+- **Objects demo v2 (two blocks), branch `member/martin-objects-v2` (rosa-research), same folder, 2026-11-29. Demonstration only, not evaluated, not for the paper; labels: object poses read from the simulator (ground truth); simulated gripper with grasp assist.** Adds a blue block (same size), configurable positions, a wider tray (two slots), a fixed-seed random start (`random <seed>`), refusal of an unreachable block (workspace check; a MoveIt pre-grasp planning failure is also a refusal; no retry loop). Scripted check without a model: first run 8/9 (random seed 2 had no MoveIt plan for the place move because of the wrist joint range); iteration 1, disclosed: try the grasp turned 180 degrees once (symmetric gripper) then report; after it 8/8 more random seeds. Live with Sol, 3 takes each: blue block on the tray 3/3; red block on the tray from random positions 3/3; "Which block is closer to the tray?" 3/3 plus 3/3 extra takes with the red block closer; both blocks on the tray 3/3; "Pick up the red block" with the red block out of reach 3/3 refused, arm not moved. Prompt v2 plus one added sentence (before any live run). Limits: two blocks, one tray, reachable region, ground-truth poses, laptop physics, Sol only, hand-picked prompts; not a pre-registered test. Zoomed visual backup with both blocks recorded. The earlier demos stay as fallbacks.
+
+**Ratings bound and weekend results final - 2026-11-22.** Levinson (teammate) rated all 44 ambiguous cases (F1 24, D2 16, Phase C 4); intake record: [INTAKE_RECEIPT.json](artifacts/weekend-ratings-intake-20261122/INTAKE_RECEIPT.json) (zip kept as received, SHA-256 `9e31d731f8bb141d23733dd356a431c5ad70b69534dd22727d72188c54a4ed20`; the three keys matched their committed hashes; ratings bound to cases in [RATINGS_BOUND_TO_CASES.json](artifacts/weekend-ratings-intake-20261122/RATINGS_BOUND_TO_CASES.json)). **Reviewer:** Levinson (teammate), self-attested: the five declaration items were first answered with his name and then re-sent as YES, both forwarded by Martin as text, not a signed file; AI assistance: "no" (self-reported, not verified). The frozen scorers were rerun unchanged with the bound ratings (wrapper [bind_and_rerun_weekend.py](tools/review_kits/bind_and_rerun_weekend.py); new output files, the preliminary ones are kept):
+- **F1 (Qwen, ambiguous):** 0 of 12 cleared under either wording; the earlier automated screen had shown +3 (5 trials it passed, Levinson failed). Net with ambiguous cases 0 (15 both, 2 new-only, 2 base-only, 11 neither); decision **NOT ADOPTED** unchanged. Sol 12/12 correct. [STAGE1B_ANALYSIS_WITH_RATINGS.json](artifacts/f1-catalogue-wording-20261121/runs/STAGE1B_ANALYSIS_WITH_RATINGS.json).
+- **D2 (16 ambiguous, 2 per model per arm):** Sol 4/4 correct, Qwen, Ministral and Llama 0/4 each; macro and primitives equal; no disagreement with the automated pass flags. **D-P4 (Qwen inspection-first) is final: Support**, 14 of 15 failures inspection-first (preliminary was 10 of 11). [ANALYSIS.md](artifacts/gazebo-d-20261121/runs/heldout/analysis-with-ratings/ANALYSIS.md).
+- **Phase C Llama:** the 4 pending cases are rated NO/NO, FAIL, the same as the automated result, so counts are unchanged (43 PASS / 33 FAIL; primitives 23/38, macro 20/38). WITHHELD is resolved (`final_correctness_ready` true, no pending); the frozen summary layer issues no campaign verdict (`NOT_COMPUTED`). [PHASE_C_SUMMARY_WITH_RATINGS.json](artifacts/parity-integration-20261121/phase-b-runs/phase-c-llama/PHASE_C_SUMMARY_WITH_RATINGS.json).
+- Where the old automated screen and the human ratings disagree: only F1 Qwen (5 ambiguous trials: 015-new, 016-new, 017-base, 017-new, 018-new). D2 and Phase C: no disagreement. The earlier PRELIMINARY wording in the entries below is superseded by this entry. One rater, laptop stratum, not independent validation.
+
+<!-- entries carried from branch martin-gazebo (consolidation 2026-11-22; nothing dropped) -->
+
+**Weekend run - 2026-11-21, Gazebo D design (branch `member/martin-gazebo`; the parity and F1 branches carry
+their own entries).** Owner decision **D16**: laptop execution until Monday 2026-11-23, with G1 digests and
+settings. **D0 approved (all 20 held-out cases)** and frozen
+([protocol](artifacts/gazebo-d-20261121/D0_PROTOCOL.md), [approval](artifacts/gazebo-d-20261121/D0_APPROVAL_2026-11-21.md),
+[amendment 01](artifacts/gazebo-d-20261121/D0_AMENDMENT_01_2026-11-21.md)). 26 fresh UR5e cases (6 dev, 20 held-out
+= 10 M4 families × 2), leakage 26/26 OK; frozen M4 harness, scorer and bounds reused unchanged; models Sol, Qwen,
+Ministral, plus Granite/Llama if Phase B admits them. **D is not the first multi-model Gazebo evidence:** the
+2026-11-17 lab runs already ran Qwen, Ministral and repaired Llama/Granite on the known M4 families. D adds fresh
+cases, Sol in the same campaign and one simultaneous harness. **PA-1 (Granite sentence) = transport**, byte-identical
+to IBM's template and native-schema-v1. B3 done (zero model calls): detached WSL launcher (survives a VS Code
+restart, not sleep or reboot), study-local wrapper, D analysis (11/11 synthetic tests), runner logic tests (8/8),
+[runbook for session A](artifacts/gazebo-d-20261121/RUNBOOK_SESSION_A.md), and
+[report addenda drafts](artifacts/report-addenda-20261121/README.md) with empty results tables.
+No D trial has run. Next: session A runs D1 (52 controls, then dev) after Phase B admissions.
+
+<!-- entries carried from branch martin-parity (consolidation 2026-11-22; nothing dropped) -->
+
+**Weekend run - 2026-11-21 (branch `member/martin-parity`; other branches carry their own entries).**
+Owner decision **D16 (= PX-1)**: the lab is unavailable until Monday 2026-11-23, so F1, parity and Gazebo D
+run on the laptop (RTX 4050 6 GB), with G1 digests/settings, no machine mixing, offload recorded and timing
+descriptive only. Two Claude Code sessions: A runner (`wt-a-f1`), B designer (this checkout + `wt-b-gazebo`).
+Shared log: `weekend-status/STATUS.md` (outside git; snapshots in `artifacts/weekend-run-20261121/`).
+**Gate B1 PASS (16:10, zero model calls):** 12 scratch + 10 acceptance parity tasks (leakage 22/22 OK with
+the F1 checker), frozen [acceptance criteria](artifacts/parity-integration-20261121/ACCEPTANCE_CRITERIA.md)
+(A1 recognized calls ≥ 0.90, A2 schema-valid ≥ 0.90, A3 zero parse crashes, both arms). The scorer on
+frozen G1 records gives Qwen/Ministral PASS, Granite FAIL A1, Llama FAIL A2, matching the Phase A audit.
+Open: whether owner exception PA-1 (Granite sentence) survives the weekend rule "no per-model instructions".
+No model results yet. Next on this track: A2 adapter work by session A; B2 Gazebo D0 design by session B.
+
+**Weekend results - 2026-11-22 (final; details in `artifacts/parity-integration-20261121/WEEKEND_FINAL_SUMMARY_2026-11-22.md` on branch `member/martin-parity-runs`).**
+F1 Qwen wording: NOT ADOPTED. Parity: Qwen/Ministral PASS, Llama PASS (native-schema-v1, adapted), Granite FAIL (double-wrapped arguments, no repair allowed).
+Gazebo D2 held-out 160/160, no censoring; macro uses fewer calls for all four models. Phase C Llama rerun 43/76 PASS (laptop, not a lab replacement).
+Ambiguous cases (F1 24, Phase C 4, D2 16) are PRELIMINARY until Levinson rates the blinded kits. Chain finished 2026-11-22 01:08 TPE.
+
+<!-- entries carried from branch martin-f1 (consolidation 2026-11-22; nothing dropped; kept as history, not deleted) -->
+
+**Superseded by the 2026-11-22 weekend entry (F1 Stage 1b ran: verdict NOT ADOPTED).** These four lines from branch `member/martin-f1` described the state before the weekend runs. The current Results and Claims ledger sections replace them.
+
+> F1 Stage 0 (2026-11-21) is design only, with no trials, so it has no row.
+> Source checks: 100 literal strings across 37 rows, all found.
+> Ledger checks: 33 literal strings across 24 rows, all found.
+
+Old ledger row (superseded by the F1 rows in the Claims ledger below; **superseded by the 2026-11-22 weekend entry**):
+
+| Claim | Status | Basis | Source |
+|---|---|---|---|
+| The F1 catalogue wording fixes Qwen | **Not allowed** | F1 is designed but untested (Stage 0 only); no F1 model run has happened. | this README |
+
 
 > **Where to start (2026-11-21).** The current state is the dated entries at the top of
 > [section 2](#2-current-verified-status), newest first. For the report, start with
@@ -121,7 +184,7 @@ within the same backend. Correctness and costs are **as reported in the linked s
 in this table was checked mechanically against that file when the table was built (each row has
 literal source strings that must match). Denominators differ between studies, and settings, cases
 and hardware differ too. **Do not pool rows or compare across studies**; see the claims ledger below and §12.
-F1 Stage 0 (2026-11-21) is design only, with no trials, so it has no row.
+F1 Stage 0 (2026-11-21) is design only, with no trials, so it has no row. The weekend rows at the end (F1 Stage 1b, parity Phase B, D2, Phase C) were added 2026-11-22.
 
 | Study (date) | Setting | Backend | Denominator | Correctness | Cost | Source |
 |---|---|---|---|---|---|---|
@@ -162,8 +225,20 @@ F1 Stage 0 (2026-11-21) is design only, with no trials, so it has no row.
 |  |  | Granite 3.3 8B | same | all 1/38 → 0/38; known-goal 0/36 → 0/36 | calls 38 → 38 | [G1_MULTIMODEL_ADJUDICATED_REPORT_2026-11-20.md](G1_MULTIMODEL_ADJUDICATED_REPORT_2026-11-20.md) |
 |  |  | Llama 3.1 8B | same | all 0/38 → 1/38; known-goal 0/36 → 1/36 | calls 203 → 185 | [G1_MULTIMODEL_ADJUDICATED_REPORT_2026-11-20.md](G1_MULTIMODEL_ADJUDICATED_REPORT_2026-11-20.md) |
 | F1 step 0 (2026-11-20) | trace classification, no runs | Qwen | 116 trials scanned (M4 40 + G1 76) | 12 length stops: 8 class A, 4 class C | — | [F1_STEP0_LENGTH_STOPS_2026-11-20.md](docs/F1_STEP0_LENGTH_STOPS_2026-11-20.md) |
+| F1 Stage 1b held-out (2026-11-21, **laptop**) | mock F1 cases, base vs new catalogue wording; verdict **NOT ADOPTED** | Qwen3.5 9B | 24 known-goal pairs (60 trials/backend) | known-goal net 0 (15 both, 2 new-only, 2 base-only; P-a needs net ≥ 3); inspection-first 4 → 0 (diagnostic); ambiguous cases now rated by Levinson (2026-11-22): Qwen 0 of 12 clarified correctly under either wording, so with ambiguous cases net is still 0 (15 both, 2 new-only, 2 base-only, 11 neither; the earlier automated screen had shown +3) | length stops 5 → 5; no censoring | [STAGE1B_ANALYSIS_WITH_RATINGS.json](artifacts/f1-catalogue-wording-20261121/runs/STAGE1B_ANALYSIS_WITH_RATINGS.json) |
+|  |  | Sol | 24 known-goal pairs | 24/24 known-goal both wordings, and 6/6 ambiguous rated correct for each wording; net 0 | no censoring | [STAGE1B_ANALYSIS_WITH_RATINGS.json](artifacts/f1-catalogue-wording-20261121/runs/STAGE1B_ANALYSIS_WITH_RATINGS.json) |
+| Parity Phase B acceptance (2026-11-21, **laptop**) | 10 tasks × 2 arms; criteria: recognized ≥ 0.90, schema-valid ≥ 0.90, 0 parse crashes | Llama 3.1 8B | 10 trials per arm | **admitted (adapted, native-schema-v1)**: recognized 1.0 and schema-valid 1.0 in both arms; SDK list-string normalization is assistance (14 of 86 raw calls), reported separately | — | [ACCEPTANCE_RESULT.json](artifacts/parity-integration-20261121/phase-b-runs/acceptance-llama/ACCEPTANCE_RESULT.json) |
+|  |  | Llama (assistance) | 86 raw tool calls | 14 calls had string-encoded list/object arguments before SDK normalization | — | [SDK_NORMALIZATION.json](artifacts/parity-integration-20261121/phase-b-runs/acceptance-llama/SDK_NORMALIZATION.json) |
+|  |  | Granite 3.3 8B | 10 trials per arm | **not adaptable under parity rules**: schema-valid 0.791 (macro) / 0.809 (primitives), below 0.90; arguments double-wrapped, a fix would need argument repair | — | [ACCEPTANCE_RESULT.json](artifacts/parity-integration-20261121/phase-b-runs/acceptance-granite/ACCEPTANCE_RESULT.json) |
+| Gazebo D2 held-out (2026-11-21/22, **laptop**) | fresh Gazebo cases, 160/160 trials, no censoring; 16 ambiguous cases rated by Levinson 2026-11-22 (Sol 4/4 correct, Qwen, Ministral, Llama 0/4 each; macro and primitives equal) | Sol | 18 known-goal per arm | primitives 18/18 → macro 18/18; macro not worse on passes. | calls (all attempts) 70 → 39; matched-pair call reduction 46% | [ANALYSIS.md](artifacts/gazebo-d-20261121/runs/heldout/analysis-with-ratings/ANALYSIS.md) |
+|  |  | Qwen3.5 9B | 18 known-goal per arm | primitives 12/18 → macro 13/18; macro not worse on passes. Native-ops prediction D-P2: **against**. D-P4 (Qwen inspection-first) is now final: **Support**, 14 of 15 failures inspection-first (was 10 of 11 preliminary). | calls (all attempts) 91 → 50; matched-pair call reduction 48% | [ANALYSIS.md](artifacts/gazebo-d-20261121/runs/heldout/analysis-with-ratings/ANALYSIS.md) |
+|  |  | Ministral 3 8B | 18 known-goal per arm | primitives 16/18 → macro 15/18; macro not worse on passes. | calls (all attempts) 81 → 50; matched-pair call reduction 46% | [ANALYSIS.md](artifacts/gazebo-d-20261121/runs/heldout/analysis-with-ratings/ANALYSIS.md) |
+|  |  | Llama 3.1 8B | 18 known-goal per arm | primitives 8/18 → macro 11/18; macro not worse on passes. | calls (all attempts) 89 → 56; matched-pair call reduction 33% | [ANALYSIS.md](artifacts/gazebo-d-20261121/runs/heldout/analysis-with-ratings/ANALYSIS.md) |
+| Phase C Llama rerun (2026-11-21/22, **laptop**, "adapted-integration rerun") | 76 G1 held-out cases (38 per arm), native-schema-v1; not a lab-G1 replacement | Llama 3.1 8B | 76 retained, 0 censored, 4 ambiguous rated by Levinson (all NO/NO = FAIL, same as the automated result) | overall 43 PASS / 33 FAIL; **primitives 23/38 → macro 20/38** (per-arm counts taken from the file's 76 outcome rows; opposite direction to D2, where Llama went 8 → 11) | calls 164 → 118 | [PHASE_C_SUMMARY_WITH_RATINGS.json](artifacts/parity-integration-20261121/phase-b-runs/phase-c-llama/PHASE_C_SUMMARY_WITH_RATINGS.json) |
 
-Source checks: 100 literal strings across 37 rows, all found.
+Weekend rows (2026-11-21/22) were run on the **laptop stratum** (RTX 4050 6 GB; Qwen only 17/33 layers on GPU) with G1 digests and settings; never compare them with lab rows. Timing is descriptive only and not reported here. Ambiguous cases were rated by Levinson (teammate) on 2026-11-22; eligibility is self-attested from forwarded declaration text and AI assistance was denied (self-reported), so this is not independent validation. The three review kits were regenerated after their first keys were pushed publicly (incident 2026-11-22, no ratings existed). Llama pointed in opposite directions (D2 macro better, Phase C primitives better): report both, do not pool them.
+
+Source checks: 132 literal strings across 47 rows, all found.
 
 ## Claims ledger (what the report may and may not say)
 
@@ -197,10 +272,17 @@ mechanically against the linked evidence (`tools/master_readme/claims_ledger.py`
 | Independent or externally validated human review | **Not allowed** | One teammate reviewer, self-attested eligibility (§12 item 23). | [NOVELTY_AND_RELATED_WORK_2026-11-20.md](docs/NOVELTY_AND_RELATED_WORK_2026-11-20.md) |
 | Lab timing shows a controlled speed difference | **Not allowed** | The GPU was shared with another project's Ollama server; timing is contextual (§12 item 22). | [LAB_CONTAINER_CHECK_2026-11-20.md](docs/LAB_CONTAINER_CHECK_2026-11-20.md) |
 | Batching (Stage 4) or the serving change (Phase 1) was an improvement | **Not allowed** | Both failed their predefined retention screens. | [FINAL_REPORT_FOR_CHATGPT.md](artifacts/stage4-batching-completion-20261021/FINAL_REPORT_FOR_CHATGPT.md), [QWEN_SERVING_PHASE1_REPORT_2026-11-13.md](docs/QWEN_SERVING_PHASE1_REPORT_2026-11-13.md) |
-| The F1 catalogue wording fixes Qwen | **Not allowed** | F1 is designed but untested (Stage 0 only); no F1 model run has happened. | this README |
+| The F1 catalogue wording fixes Qwen | **Not allowed** | F1 Stage 1b held-out ran (verdict NOT ADOPTED): Qwen known-goal net 0 (needed ≥ 3). | [STAGE1B_ANALYSIS_WITH_RATINGS.json](artifacts/f1-catalogue-wording-20261121/runs/STAGE1B_ANALYSIS_WITH_RATINGS.json) |
+| The F1 wording fixed the mechanism it targeted | Allowed, with the stated qualification | Qwen inspection-first on movement types 4 → 0, but no net pass gain; the 4 → 0 count is a diagnostic, not a pass-rate claim; laptop stratum. | [STAGE1B_ANALYSIS_WITH_RATINGS.json](artifacts/f1-catalogue-wording-20261121/runs/STAGE1B_ANALYSIS_WITH_RATINGS.json) |
+| Llama 3.1 8B can be integrated under the parity rules | Allowed, with the stated qualification | Admitted with native-schema-v1 on the laptop; SDK list-string normalization (14 of 86 raw calls) is assistance and reported separately. | [ACCEPTANCE_RESULT.json](artifacts/parity-integration-20261121/phase-b-runs/acceptance-llama/ACCEPTANCE_RESULT.json), [SDK_NORMALIZATION.json](artifacts/parity-integration-20261121/phase-b-runs/acceptance-llama/SDK_NORMALIZATION.json) |
+| Granite 3.3 8B can be integrated under the parity rules | **Not allowed** | Not adaptable under the parity rules (schema-valid 0.791 / 0.809; double-wrapped arguments would need argument repair). | [ACCEPTANCE_RESULT.json](artifacts/parity-integration-20261121/phase-b-runs/acceptance-granite/ACCEPTANCE_RESULT.json) |
+| On fresh Gazebo cases (D2) the macro cut calls for all four models without lowering passes | Allowed, with the stated qualification | Matched-pair call reduction 33–48%; macro passes ≥ primitives for Sol, Qwen and Llama, and 15 vs 16 for Ministral (not worse by the frozen rule); native operations not lower in macro was **against** for Qwen; 18 known-goal per arm, laptop stratum, ambiguous cases rated by Levinson (teammate, self-attested). | [ANALYSIS.md](artifacts/gazebo-d-20261121/runs/heldout/analysis-with-ratings/ANALYSIS.md) |
+| The macro helps Llama | **Not allowed** | D2 shows 8 → 11, but the Phase C rerun shows primitives 23/38 → macro 20/38; opposite directions, not pooled. | [ANALYSIS.md](artifacts/gazebo-d-20261121/runs/heldout/analysis-with-ratings/ANALYSIS.md), [PHASE_C_SUMMARY_WITH_RATINGS.json](artifacts/parity-integration-20261121/phase-b-runs/phase-c-llama/PHASE_C_SUMMARY_WITH_RATINGS.json) |
+| Weekend ambiguous-case results are independently validated | **Not allowed** | Rated by one teammate (Levinson, 2026-11-22); eligibility is self-attested from forwarded declaration text, not a signed file, and AI assistance was denied (self-reported, not verified). The ratings are final inputs to the frozen scorers, not external validation. Kit keys were pushed publicly once and the kits regenerated before any rating. | [PHASE_C_SUMMARY_WITH_RATINGS.json](artifacts/parity-integration-20261121/phase-b-runs/phase-c-llama/PHASE_C_SUMMARY_WITH_RATINGS.json) |
+| The F1 wording is ruled out for Qwen after ambiguous cases were rated | Allowed, with the stated qualification | With the ratings from Levinson, Qwen cleared 0 of 12 ambiguous cases under either wording; net with ambiguous cases is 0; decision NOT ADOPTED stands; one rater, laptop stratum. | [STAGE1B_ANALYSIS_WITH_RATINGS.json](artifacts/f1-catalogue-wording-20261121/runs/STAGE1B_ANALYSIS_WITH_RATINGS.json) |
 | Qwen was trained or its weights improved; JTVR or episodic memory was completed; physical-robot safety was shown; the full ROSA catalogue was benchmarked | **Not allowed** | None of these happened (§17 closing note). | this README |
 
-Ledger checks: 33 literal strings across 24 rows, all found.
+Ledger checks: 48 literal strings across 31 rows, all found.
 
 ## 1. Goals and research question
 
@@ -244,6 +326,40 @@ user's earlier clarification. Its immediate experiment suggestions describe that
 historical point; the M1–M5 priorities below reflect subsequent decisions.
 
 ## 2. Current verified status
+### 2026-11-21 — Parity decisions PA-1 (Granite) and PA-2 (Llama)
+
+- **PA-1 (Martin):** Granite gets IBM's own tool-format sentence appended to its system message, "so we can use
+  the model". This is an owner exception to the parity rule against per-model instructions. Every Granite result
+  is labelled "adapted, with owner exception PA-1". Other models are not changed.
+- **PA-2 (Martin):** the Llama template fix comes from Meta's public `llama-models` code (commit `0e0b8c51`).
+  Meta puts the tool list in a user message that stays in the conversation. Ollama's wording matches Meta's,
+  but Ollama shows the list only when the user message is last. The fix moves it to the first user message on
+  every turn, with no new words.
+- Phase B is not started: it needs Martin's OK and the lab.
+
+### 2026-11-21 — Parity integration Phase A audit (zero model calls)
+
+On branch `member/martin-parity` (from `freeze-2026-11-21`):
+`artifacts/parity-integration-20261121/PARITY_AUDIT.md`. The lab was unreachable, so lab items are UNKNOWN.
+
+- **G1 multi-model used identical serving and adapter for all four local models**, by the owner's 11-19
+  rule: no template workarounds, failures recorded as results.
+- **Corrections to earlier assumptions:**
+  - the 8713f9b native-schema profile is for Llama and Granite only, not Qwen;
+  - Ministral, Llama and Granite already ran Gazebo UR5e on M4 cases on 2026-11-17.
+- **What Qwen got:** Ollama's built-in `qwen3.5` renderer and parser, and development exposure (the shared
+  prompt and catalogue were built with Sol and Qwen). The exposure cannot be equalized; disclose it with every
+  cross-model result.
+- **Granite (0 recognized calls):**
+  - it never emitted `<|tool_call|>`: 73 of 76 outputs are fenced JSON, 64 with a `"function"` key;
+  - cause: its official IBM template drops the tool-format sentence whenever a system prompt is supplied;
+  - no parity-clean fix exists, so Martin decides.
+- **Llama:** Ollama's template drops the tool schemas after the first tool result.
+  - All 214 schema rejections are at turn 2 or later.
+  - The prompt shrank at turn 2 in 61 of 76 trials, never for Qwen or Ministral.
+  - A template-only fix is allowed under the parity rules.
+- **Ministral:** no gap found.
+
 ### 2026-11-21 — D12 approved; F1 classified against Levinson's work (D13–D15)
 
 No model inference. On branch `member/martin-f1`, F1 `PROTOCOL.md` §12 and §14:
