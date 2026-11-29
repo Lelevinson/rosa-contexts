@@ -7,26 +7,26 @@
   "protocol_version": 1,
   "include": [
     "PROJECT_MASTER_README.md",
-    "docs/CONTEXT_SNAPSHOT_SUMMARY_2026-11-29.md",
+    "artifacts/context-snapshot-20261129/CONTEXT_SNAPSHOT_SUMMARY_2026-11-29.md",
     "artifacts/f1-catalogue-wording-20261121/PROTOCOL.md",
     "artifacts/f1-catalogue-wording-20261121/STAGE0_STATUS.md"
   ],
   "important_missing_context": [
     "'Results at a glance' and the 'Claims ledger' are sections of PROJECT_MASTER_README.md, not separate files; they are published as part of it.",
-    "docs/CONTEXT_SNAPSHOT_SUMMARY_2026-11-29.md is the short entry point: weekend results (F1, parity, Gazebo D2, Phase C, G1), review outcomes, and the merged and objects demos with their 'demonstration only' labels.",
+    "artifacts/context-snapshot-20261129/CONTEXT_SNAPSHOT_SUMMARY_2026-11-29.md is the short entry point: weekend results (F1, parity, Gazebo D2, Phase C, G1), review outcomes, and the merged and objects demos with their 'demonstration only' labels.",
     "Raw evidence, traces, run artifacts, code, review kits and keys, and the demo repositories (rosa-research branches member/martin-merge, member/martin-objects, member/martin-objects-v2) are excluded. Links in these documents point to paths that are not in this snapshot.",
     "The demos are demonstration only, not evaluated, not for the paper. The weekend ratings come from one teammate (Levinson) with self-attested eligibility: not independent validation."
   ],
   "source_branch": "member/martin",
-  "source_commit_sha": "72737c5666eb50c57f87d6183799ee9782816201",
-  "synchronized_at_utc": "2026-11-29T04:27:07Z",
+  "source_commit_sha": "27389b28bed3d5a0fcce2f7b269be11de99fe4eb",
+  "synchronized_at_utc": "2026-11-29T18:27:46Z",
   "protocol_commit": "26ac7bd9bd65abeb5ff672c045f209e602a0af9e",
   "source_commit_note": "source_commit_sha identifies Git HEAD only; per-file hashes and source_git_state show whether each published byte exists in that commit.",
   "files": [
     {
       "path": "PROJECT_MASTER_README.md",
-      "source_sha256": "2818085e6f5fe904de756f880c22b9c12f74c1a09c42e099b18b221d2baf3e8c",
-      "published_sha256": "61682f7015ad79ae0ebc45a6117a6adae0211fa47455b5720eae75482d3d8ba6",
+      "source_sha256": "5a3ab4e17f5c21eda54926e24503dc12685064f3d9421577dd31816b36067aad",
+      "published_sha256": "88283faccaff9fc67f8fc6afa75369a18c0095b502c4a37b306b987f783c708d",
       "source_git_state": "modified-or-staged",
       "source_commit_contains_bytes": false,
       "redactions": {
@@ -35,9 +35,9 @@
       }
     },
     {
-      "path": "docs/CONTEXT_SNAPSHOT_SUMMARY_2026-11-29.md",
-      "source_sha256": "8dd3fefd94c55d6f40b3a8b48b29746cc89f480f126e9fcd175cdbf2ee6f2f25",
-      "published_sha256": "8dd3fefd94c55d6f40b3a8b48b29746cc89f480f126e9fcd175cdbf2ee6f2f25",
+      "path": "artifacts/context-snapshot-20261129/CONTEXT_SNAPSHOT_SUMMARY_2026-11-29.md",
+      "source_sha256": "2d20a26723b24820be25a522f1d7566546448fb0bdef330203247ed653006547",
+      "published_sha256": "2d20a26723b24820be25a522f1d7566546448fb0bdef330203247ed653006547",
       "source_git_state": "committed",
       "source_commit_contains_bytes": true,
       "redactions": {
